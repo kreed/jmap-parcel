@@ -1,0 +1,23 @@
+[package]
+name = "jmap-parcel"
+version = "0.1.0"
+edition = "2024"
+description = "Deterministically extract package tracking numbers from JMAP mail and add them to Parcel"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/kreed/jmap-parcel"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+time = { version = "0.3", features = ["formatting", "parsing", "serde"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
